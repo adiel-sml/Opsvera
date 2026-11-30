@@ -40,24 +40,41 @@
         <a class="mail" href="mailto:contact@opsvera.fr">contact@opsvera.fr</a>
       </div>
       <form class="form" id="form" novalidate>
-        <label>Votre nom<input name="nom" autocomplete="name" required></label>
+        <label>Votre nom<input name="nom" autocomplete="name" required maxlength="100"></label>
+        <label>Votre e-mail<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" placeholder="pour que je puisse vous répondre"></label>
         <label>Sujet
-          <select name="sujet"><option>Un projet d'appli</option><option>FlashDevis</option><option>Ça Joue</option><option>SplitEase</option><option>Autre chose</option></select>
+          <select name="sujet"><option>Un projet d'appli</option><option>Aide sur FlashDevis</option><option>Aide sur Ça Joue</option><option>Aide sur SplitEase</option><option>Partenariat ou autre</option></select>
         </label>
-        <label>Votre message<textarea name="message" required placeholder="Quelques lignes sur votre besoin"></textarea></label>
+        <label>Votre message<textarea name="message" required maxlength="5000" placeholder="Quelques lignes sur votre besoin"></textarea></label>
+        <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
         <button class="btn brand" type="submit">Envoyer le message</button>
-        <small>Le bouton ouvre votre messagerie avec le message prêt à partir. Rien n'est enregistré sur ce site.</small>
+        <p class="form-etat" role="status" aria-live="polite"></p>
+        <small>Votre nom, votre e-mail et votre message servent seulement à vous répondre. <a href="/mentions-legales">Confidentialité</a></small>
       </form>
     </div>
   </section>
 <script>
-// Formulaire de contact sans serveur : ouvre la messagerie avec le message rempli
-document.getElementById('form').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target, nom = f.nom.value.trim(), msg = f.message.value.trim();
-  if (!nom || !msg) { (nom ? f.message : f.nom).focus(); return; }
-  location.href = 'mailto:contact@opsvera.fr?subject=' + encodeURIComponent(f.sujet.value + ' · ' + nom) + '&body=' + encodeURIComponent(msg + '\n\n' + nom);
-});
+// Formulaire de contact : envoi direct par le serveur (api/contact.js), puis formulaire vidé et confirmation
+(() => {
+  const f = document.getElementById('form'), etat = f.querySelector('.form-etat'), bouton = f.querySelector('button'), debut = Date.now();
+  const dire = (txt, ok) => { etat.textContent = txt; etat.className = 'form-etat ' + (ok ? 'ok' : 'ko'); };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nom = f.nom.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+    if (nom.length < 2) { dire('Indiquez votre nom.'); return f.nom.focus(); }
+    if (!f.email.checkValidity() || !email) { dire('Indiquez une adresse e-mail valide, pour que je puisse vous répondre.'); return f.email.focus(); }
+    if (message.length < 10) { dire('Écrivez un message de quelques mots au moins.'); return f.message.focus(); }
+    bouton.disabled = true; bouton.textContent = 'Envoi…'; dire('');
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nom, email, sujet: f.sujet.value, message, site: f.site.value, duree: Date.now() - debut }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.envoye) throw new Error(j.erreur || 'Envoi impossible pour le moment. Réessayez, ou écrivez à contact@opsvera.fr.');
+      f.reset(); dire('Merci, votre message a bien été envoyé. Je vous réponds au plus vite.', true);
+    } catch (x) { dire(x.message || 'Envoi impossible. Vérifiez votre connexion et réessayez.'); }
+    finally { bouton.disabled = false; bouton.textContent = 'Envoyer le message'; }
+  });
+})();
 </script>
 </main>
 

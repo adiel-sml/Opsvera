@@ -146,6 +146,10 @@ a.project:hover { transform: translateY(-3px); }
 .form textarea { min-height: 130px; resize: vertical; }
 .form .btn { width: 100%; }
 .form small { opacity: .65; font-size: 13px; }
+.form small a { color: inherit; }
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-etat { margin: 0; font-size: 15px; font-weight: 600; min-height: 1px; }
+.form-etat.ok { color: #4ade80; } .form-etat.ko { color: #ffb4a3; }
 
 /* pied de page */
 .foot { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 40px 32px; color: var(--muted); font-size: 14px; }
