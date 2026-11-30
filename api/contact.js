@@ -24,7 +24,7 @@ async function handler(req, res) {
   if (!v.ok) return res.status(400).json({ erreur: v.erreur });
   if (v.robot) return res.status(200).json({ envoye: true });   // on ne dit pas au robot qu'il est repéré
   const cle = process.env.BREVO_API_KEY;
-  if (!cle) return res.status(503).json({ erreur: 'L’envoi n’est pas encore configuré. Écrivez directement à contact@opsvera.fr.' });
+  if (!cle) { console.error('Contact : BREVO_API_KEY manquante'); return res.status(503).json({ erreur: 'Envoi impossible pour le moment. Réessayez dans un instant, ou écrivez à contact@opsvera.fr.' }); }
   const html = `<div style="font-family:Arial,sans-serif;color:#16161a;max-width:560px">
     <p style="font-size:13px;color:#5b5b66;margin:0 0 4px">Formulaire de contact · opsvera.fr</p>
     <p style="font-size:20px;font-weight:bold;margin:0 0 16px">${echapper(v.sujet)}</p>
