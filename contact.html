@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Opsvera</title>
+<meta name="description" content="Un projet d'appli, une question sur FlashDevis, Ça Joue ou SplitEase : écrivez à Opsvera.">
+<meta property="og:title" content="Contact · Opsvera">
+<meta property="og:description" content="Un projet d'appli, une question sur FlashDevis, Ça Joue ou SplitEase : écrivez à Opsvera.">
+<meta property="og:url" content="https://opsvera.fr/contact">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://opsvera.fr/contact">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body id="haut">
+<header class="top">
+  <div class="container">
+    <a class="logo" href="/#haut" aria-label="Opsvera, retour en haut de l'accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="var(--bg)" stroke-width="3.6"/><circle cx="23.5" cy="8.5" r="3.4" fill="#ff5a36"/></svg>Opsvera</a>
+    <nav class="nav" aria-label="Pages"><a href="/#projets">Projets</a><a href="/services">Services</a><a href="/a-propos">À propos</a></nav>
+    <div class="top-actions">
+      <a class="icon-btn" href="/a-propos" aria-label="À propos d'Adiel Sanga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+      <a class="btn sm" href="/contact" aria-current="page">Me contacter</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="container section" id="contact">
+    <div class="contact">
+      <div class="intro">
+        <span class="eyebrow">Contact</span>
+        <h1>Un projet, une question ?</h1>
+        <p>Une idée d'appli, un retour sur FlashDevis, Ça Joue ou SplitEase, une proposition de partenariat : écrivez-moi, je réponds à chaque message.</p>
+        <a class="mail" href="mailto:contact@opsvera.fr">contact@opsvera.fr</a>
+      </div>
+      <form class="form" id="form" novalidate>
+        <label>Votre nom<input name="nom" autocomplete="name" required></label>
+        <label>Sujet
+          <select name="sujet"><option>Un projet d'appli</option><option>FlashDevis</option><option>Ça Joue</option><option>SplitEase</option><option>Autre chose</option></select>
+        </label>
+        <label>Votre message<textarea name="message" required placeholder="Quelques lignes sur votre besoin"></textarea></label>
+        <button class="btn brand" type="submit">Envoyer le message</button>
+        <small>Le bouton ouvre votre messagerie avec le message prêt à partir. Rien n'est enregistré sur ce site.</small>
+      </form>
+    </div>
+  </section>
+<script>
+// Formulaire de contact sans serveur : ouvre la messagerie avec le message rempli
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, nom = f.nom.value.trim(), msg = f.message.value.trim();
+  if (!nom || !msg) { (nom ? f.message : f.nom).focus(); return; }
+  location.href = 'mailto:contact@opsvera.fr?subject=' + encodeURIComponent(f.sujet.value + ' · ' + nom) + '&body=' + encodeURIComponent(msg + '\n\n' + nom);
+});
+</script>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div><a class="logo" href="/#haut"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="var(--bg)" stroke-width="3.6"/><circle cx="23.5" cy="8.5" r="3.4" fill="#ff5a36"/></svg>Opsvera</a><p style="margin-top:12px;max-width:28em">Applis web et mobiles, de l'idée à la mise en ligne.</p></div>
+      <div><h4>Applis</h4><ul><li><a href="https://flashdevis.opsvera.fr">FlashDevis</a></li><li><a href="https://cajoue.opsvera.fr">Ça Joue</a></li><li><a href="https://splitease.opsvera.fr">SplitEase</a></li></ul></div>
+      <div><h4>Opsvera</h4><ul><li><a href="/services">Services</a></li><li><a href="/a-propos">À propos</a></li><li><a href="https://adiel-sanga.opsvera.fr">Portfolio</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="/contact">Formulaire</a></li><li><a href="mailto:contact@opsvera.fr">Écrire un e-mail</a></li><li><a href="/mentions-legales">Mentions légales</a></li></ul></div>
+    </div>
+    <div class="legal-line"><span>© 2026 Opsvera · Adiel Sanga, entrepreneur individuel (micro-entreprise)</span><span>SIRET 133 059 097 00013 · Marseille</span></div>
+  </div>
+</footer>
+</body>
+</html>

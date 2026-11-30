@@ -12,5 +12,6 @@ Site statique (HTML et CSS, sans étape de construction), clair ou sombre selon 
 
 ## Modifier le contenu
 
-Le texte est dans `index.html` et `mentions-legales.html`, les couleurs et la mise en page dans `style.css`, les captures dans `assets/`.
-Les liens des applis pointent vers `flashdevis.opsvera.fr` et `cajoue.opsvera.fr` (sous-domaines à brancher dans Vercel et chez OVH).
+Pages : accueil, `services`, `a-propos`, `contact` et `mentions-legales`. Le texte de chaque page est dans `contenu/<page>.html`
+(l'accueil dans `contenu/accueil.html`) ; l'en-tête, la navigation et le pied de page, communs à toutes les pages, sont dans `outils/pages.py`.
+Après une modification : `python3 outils/pages.py` pour regénérer les pages, puis pousser. Les couleurs et la mise en page sont dans `style.css`.
