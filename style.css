@@ -50,12 +50,12 @@ p { margin: 0; }
 .hero .lead { color: var(--muted); font-size: clamp(17px, 4.4vw, 19px); margin-top: 18px; max-width: 34em; }
 .hero .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .hero .btns .btn { flex: 1 1 auto; }
-.phones { position: relative; height: 380px; max-width: 460px; width: 100%; margin-inline: auto; }
-.phone { position: absolute; width: 46%; aspect-ratio: 9 / 19.5; border-radius: 30px; overflow: hidden; background: #0b0b0d; border: 6px solid #0b0b0d; box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
+.phones { position: relative; aspect-ratio: 46 / 54; max-width: 460px; width: 100%; margin-inline: auto; }   /* la hauteur suit la largeur : les téléphones ne débordent jamais */
+.phone { position: absolute; width: 43%; aspect-ratio: 9 / 19.5; border-radius: 30px; overflow: hidden; background: #0b0b0d; border: 6px solid #0b0b0d; box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.phones .p1 { left: 0; top: 34px; transform: rotate(-7deg); }
-.phones .p2 { left: 27%; top: 0; z-index: 2; }
-.phones .p3 { right: 0; top: 34px; transform: rotate(7deg); }
+.phones .p1 { left: 1%; top: 7%; transform: rotate(-7deg); }
+.phones .p2 { left: 28.5%; top: 0; z-index: 2; }
+.phones .p3 { right: 1%; top: 7%; transform: rotate(7deg); }
 
 /* chiffres */
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
@@ -119,7 +119,9 @@ a.project:hover { transform: translateY(-3px); }
 
 /* pied de page */
 .foot { border-top: 1px solid var(--line); margin-top: 64px; padding-block: 40px 32px; color: var(--muted); font-size: 14px; }
-.foot-grid { display: grid; gap: 28px; }
+.foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; }
+.foot-grid > :first-child { grid-column: 1 / -1; }
+.foot a { overflow-wrap: anywhere; }
 .foot h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
@@ -144,12 +146,12 @@ a.project:hover { transform: translateY(-3px); }
   .steps { grid-template-columns: 1fr 1fr; }
   .contact { padding: 48px 40px; }
   .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .foot-grid > :first-child { grid-column: auto; }
 }
 @media (min-width: 960px) {
   .section { padding-block: 96px; }
   .nav { display: flex; }
   .hero { grid-template-columns: 1.05fr .95fr; align-items: center; padding-block: 72px 40px; }
-  .phones { height: 520px; }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .steps li { padding: 70px 22px 24px; }
   .about { grid-template-columns: auto 1fr; gap: 40px; }
