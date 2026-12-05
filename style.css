@@ -1,14 +1,14 @@
 /* Opsvera : site vitrine. Pensé d'abord pour le téléphone, clair ou sombre selon l'appareil, sans cookie ni traceur. */
 @font-face { font-family: Inter; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/inter.woff2) format('woff2'); }
 :root {
-  --bg: #f7f6f3; --bg-2: #efede8; --surface: #ffffff; --text: #16161a; --muted: #5b5b66; --faint: #8c8c97; --line: #e6e3dd;
-  --brand: #ff5a36; --brand-soft: #ffe6df; --ink: #16161a; --on-ink: #f7f6f3;
+  --bg: #f7f6f3; --bg-2: #efede8; --surface: #ffffff; --text: #16161a; --muted: #5b5b66; --faint: #6b6b75; --line: #e6e3dd;
+  --brand: #cc3d1c; --brand-bg: #cc3d1c; --brand-on-ink: #ff5a36; --brand-soft: #ffe6df; --ink: #16161a; --on-ink: #f7f6f3;
   --radius: 22px; --shadow: 0 1px 2px rgba(22, 22, 26, .04), 0 12px 40px rgba(22, 22, 26, .06);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0c0c0e; --bg-2: #121215; --surface: #17171b; --text: #eeeef0; --muted: #a6a6b0; --faint: #74747e; --line: #26262c;
-    --brand-soft: #3a1d16; --ink: #eeeef0; --on-ink: #0c0c0e; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 40px rgba(0, 0, 0, .35); color-scheme: dark; }
+  :root { --bg: #0c0c0e; --bg-2: #121215; --surface: #17171b; --text: #eeeef0; --muted: #a6a6b0; --line: #26262c;
+    --brand: #ff5a36; --brand-on-ink: #b03216; --faint: #8a8a94; --brand-soft: #3a1d16; --ink: #eeeef0; --on-ink: #0c0c0e; --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 40px rgba(0, 0, 0, .35); color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -32,7 +32,7 @@ p { margin: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 700 15px/1 Inter, sans-serif; text-decoration: none; background: var(--ink); color: var(--on-ink); border: 0; cursor: pointer; transition: transform .15s, opacity .15s; }
 .btn:hover { opacity: .9; } .btn:active { transform: scale(.98); }
 .btn.alt { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
-.btn.brand { background: var(--brand); color: #fff; }
+.btn.brand { background: var(--brand-bg); color: #fff; }
 .btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
 
 /* barre du haut */
@@ -46,7 +46,7 @@ p { margin: 0; }
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
 .icon-btn svg { width: 20px; height: 20px; }
 .icon-btn:hover, .icon-btn[aria-current] { background: var(--surface); }
-.btn[aria-current] { background: var(--brand); color: #fff; }
+.btn[aria-current] { background: var(--brand-bg); color: #fff; }
 
 /* aperçu des services sur l'accueil */
 .mini-services { display: grid; gap: 10px; }
@@ -115,7 +115,7 @@ a.project:hover { transform: translateY(-3px); }
 .service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .service .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 16px; }
 .service .ic svg { width: 22px; height: 22px; }
-.service h3 { font-size: 20px; }
+.service h2, .service h3 { font-size: 20px; }
 .service p { color: var(--muted); margin-top: 8px; font-size: 15px; }
 .service ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
 .service li { display: flex; gap: 10px; }
@@ -139,7 +139,8 @@ a.project:hover { transform: translateY(-3px); }
 .contact { background: var(--ink); color: var(--on-ink); border-radius: 28px; padding: 32px 22px; display: grid; gap: 28px; }
 .contact h1, .contact h2 { font-size: clamp(28px, 6vw, 40px); }
 .contact .intro p { opacity: .75; margin-top: 12px; }
-.contact .mail { display: inline-flex; margin-top: 18px; font-weight: 700; color: var(--brand); text-decoration: none; word-break: break-all; }
+.contact .mail { display: inline-flex; margin-top: 18px; font-weight: 700; color: var(--brand-on-ink); text-decoration: none; word-break: break-all; }
+.contact .intro .eyebrow { color: var(--brand-on-ink); }
 .form { display: grid; gap: 12px; }
 .form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
 .form input, .form textarea, .form select { width: 100%; font: 16px Inter, sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
@@ -156,7 +157,7 @@ a.project:hover { transform: translateY(-3px); }
 .foot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; }
 .foot-grid > :first-child { grid-column: 1 / -1; }
 .foot a { overflow-wrap: anywhere; }
-.foot h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text); }
+.foot h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
 .foot .legal-line { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); display: grid; gap: 4px; }
