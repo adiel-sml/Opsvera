@@ -1,0 +1,17 @@
+# Opsvera
+
+> Micro-entreprise d'Adiel Sanga (Marseille) : conception, développement et mise en ligne d'applis web et mobiles, sur mesure ou éditées en propre.
+
+## Applis
+
+- [FlashDevis](https://flashdevis.opsvera.fr) : devis dictés à la voix, signature en ligne, factures et relances, pour artisans et indépendants. Gratuit (3 devis par mois), puis 12 €/mois, TVA non applicable.
+- [Ça Joue](https://cajoue.opsvera.fr) : jeux de soirée sur un seul téléphone, gratuits et sans compte ; Ça Joue+ en achat unique.
+- [SplitEase](https://splitease.opsvera.fr) : partage des dépenses entre amis.
+
+## Pages
+
+- [Services](https://opsvera.fr/services) : applis sur mesure, mise en ligne, hébergement, suivi
+- [À propos](https://opsvera.fr/a-propos)
+- [Contact](https://opsvera.fr/contact) : contact@opsvera.fr
+- [Conditions des applis](https://opsvera.fr/conditions)
+- [Mentions légales et confidentialité](https://opsvera.fr/mentions-legales)
