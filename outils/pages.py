@@ -61,7 +61,7 @@ def page(fichier, titre, desc, rub):
   <div class="container">
     <div class="foot-grid">
       <div><a class="logo" href="/#haut">{LOGO}Opsvera</a><p style="margin-top:12px;max-width:28em">Applis web et mobiles, de l'idée à la mise en ligne.</p></div>
-      <div><h2>Applis</h2><ul><li><a href="https://flashdevis.opsvera.fr">FlashDevis</a></li><li><a href="https://cajoue.opsvera.fr">Ça Joue</a></li><li><a href="https://splitease.opsvera.fr">SplitEase</a></li></ul></div>
+      <div><h2>Applis</h2><ul><li><a href="https://flashdevis.opsvera.fr">FlashDevis</a></li><li><a href="https://cajoue.opsvera.fr">Ça Joue</a></li><li><a href="/ca-joue">Jeux de soirée</a></li><li><a href="https://splitease.opsvera.fr">SplitEase</a></li></ul></div>
       <div><h2>Opsvera</h2><ul><li><a href="/services">Services</a></li><li><a href="/a-propos">À propos</a></li><li><a href="https://adiel-sanga.opsvera.fr">Portfolio</a></li></ul></div>
       <div><h2>Contact</h2><ul><li><a href="/contact">Formulaire</a></li><li><a href="mailto:contact@opsvera.fr">Écrire un e-mail</a></li><li><a href="/mentions-legales">Mentions légales</a></li></ul></div>
     </div>
