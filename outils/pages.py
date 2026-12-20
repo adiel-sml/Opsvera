@@ -26,6 +26,7 @@ def page(fichier, titre, desc, rub):
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="cVekxuwoK10dw-vKNUgIx-qquyEju-Q5_67yqJHCeQU" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titre}</title>
 <meta name="description" content="{desc}">
