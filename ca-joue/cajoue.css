@@ -1,0 +1,64 @@
+/* Pages Ça Joue de opsvera.fr/ca-joue : même allure que l'appli (sombre, Dela Gothic One + Figtree) */
+@font-face { font-family: "Dela Gothic One"; src: url(/assets/cajoue/dela.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; font-weight: 400; src: url(/assets/cajoue/figtree-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url(/assets/cajoue/figtree-700.woff2) format("woff2"); font-display: swap; }
+:root { --bg: #101416; --surface: #1a2023; --line: #2a3236; --text: #f3f5f6; --muted: #a3aeb3; --accent: #ffbe0b; --rose: #ff4d6d; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2 { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+h1 { font-size: clamp(32px, 6vw, 54px); }
+h2 { font-size: clamp(22px, 3.4vw, 30px); }
+.cj-w { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.cj-top { position: sticky; top: 0; z-index: 5; background: #101416e6; backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.cj-top .cj-w { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.cj-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Dela Gothic One", sans-serif; font-size: 22px; }
+.cj-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 16px; background: var(--accent); color: #111; font-weight: 700; text-decoration: none; font-size: 17px; transition: transform .15s; }
+.cj-btn:hover { transform: translateY(-2px); }
+.cj-btn.sm { min-height: 40px; padding: 0 18px; border-radius: 12px; font-size: 15px; }
+.cj-hero { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; padding: 56px 0 24px; }
+.cj-hero > div:only-child { grid-column: 1 / -1; max-width: 760px; }
+.cj-accueil { grid-template-columns: 1fr 1fr; }
+.cj-aff { width: 220px; height: 330px; object-fit: cover; border-radius: 24px; box-shadow: 0 20px 50px #0009; }
+.cj-mur { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; transform: rotate(-4deg); }
+.cj-mur img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; border-radius: 18px; box-shadow: 0 16px 40px #0009; }
+.cj-mur img:nth-child(even) { margin-top: 34px; }
+.cj-og { width: 100%; height: auto; border-radius: 24px; box-shadow: 0 20px 50px #0009; }
+.cj-sur { margin: 0 0 10px; color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.cj-lead { color: var(--muted); font-size: 19px; margin: 0 0 26px; max-width: 620px; }
+.cj-sec { padding: 34px 0 6px; }
+.cj-sec > p { color: var(--muted); max-width: 720px; }
+.cj-bref, .cj-regles { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 12px; max-width: 760px; }
+.cj-bref li, .cj-regles li { counter-increment: n; display: flex; gap: 14px; align-items: flex-start; }
+.cj-bref li::before, .cj-regles li::before { content: counter(n); flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--rose); color: #fff; font-weight: 700; font-size: 15px; margin-top: 1px; }
+.cj-regles li::before { background: var(--surface); border: 1px solid var(--line); color: var(--text); }
+.cj-pts { background: var(--surface); border-radius: 16px; padding: 14px 18px; max-width: 760px; margin-top: 18px; }
+.cj-ex { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.cj-ex li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; font-weight: 700; }
+.cj-note { color: var(--muted); font-size: 15px; }
+.cj-band { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 40px 0 10px; padding: 28px 30px; border-radius: 24px; background: linear-gradient(120deg, #ffbe0b, #ff4d6d); color: #111; }
+.cj-band h2 { margin-bottom: 4px; } .cj-band p { margin: 0; }
+.cj-band .cj-btn { background: #111; color: #fff; }
+.cj-faq { background: var(--surface); border-radius: 16px; margin-bottom: 10px; max-width: 820px; }
+.cj-faq summary { cursor: pointer; padding: 16px 18px; font-weight: 700; }
+.cj-faq p { margin: 0; padding: 0 18px 16px; color: var(--muted); }
+.cj-rang { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+.cj-carte { position: relative; flex: none; width: 170px; height: 255px; border-radius: 20px; overflow: hidden; text-decoration: none; background: var(--surface); scroll-snap-align: start; }
+.cj-carte img { width: 100%; height: 100%; object-fit: cover; }
+.cj-carte span { position: absolute; inset: auto 0 0; padding: 40px 12px 12px; background: linear-gradient(transparent, #000d); display: grid; }
+.cj-carte b { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 17px; line-height: 1.1; }
+.cj-carte small { color: #ddd; font-size: 13px; }
+.cj-plus { display: inline-block; font-style: normal; font-family: "Figtree", sans-serif; font-size: 12px; font-weight: 700; background: var(--accent); color: #111; border-radius: 99px; padding: 3px 9px; vertical-align: middle; }
+.cj-carte .cj-plus { position: absolute; top: 10px; left: 10px; }
+.cj-liens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.cj-liens a { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; text-decoration: none; }
+.cj-liens small { color: var(--muted); }
+.cj-foot { margin-top: 50px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+.cj-foot nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+.cj-foot nav a { color: var(--text); text-decoration: none; font-weight: 700; }
+@media (max-width: 720px) {
+  .cj-hero, .cj-accueil { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+  .cj-aff { width: 150px; height: 225px; }
+  .cj-band { padding: 24px; }
+}
